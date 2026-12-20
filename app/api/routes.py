@@ -1,6 +1,5 @@
-from fastapi import APIRouter
-from fastapi import Depends
-from app.schemas.employee import EmployeeProfile
+from fastapi import APIRouter, Depends
+
 from app.schemas.employee import EmployeeProfile
 from app.core.security import get_current_employee
 
@@ -13,6 +12,7 @@ def health_check():
         "status": "ok",
         "service": "EVABOT Employee API"
     }
+
 
 @router.get(
     "/me/profile",
