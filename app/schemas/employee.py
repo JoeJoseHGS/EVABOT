@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr
 
 class EmployeeProfile(BaseModel):
     """
-    Defines the employee profile response contract.
+    Defines the employee profile API response contract.
     """
 
     model_config = ConfigDict(
@@ -12,9 +12,10 @@ class EmployeeProfile(BaseModel):
         str_strip_whitespace=True,
     )
 
-    employee_id: str
-    first_name: str
-    last_name: str
+    employee_number: str
+    full_name: str
     email: EmailStr
-    department: str
-    job_title: str
+    grade: str
+    location: str
+    country: str
+    reporting_manager: str | None = None

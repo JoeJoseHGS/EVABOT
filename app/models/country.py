@@ -16,12 +16,14 @@ class Country(Base):
     )
 
     code: Mapped[str] = mapped_column(
+        "country_code",
         String(3),
         unique=True,
         nullable=False
     )
 
     name: Mapped[str] = mapped_column(
+        "country_name",
         String(100),
         nullable=False
     )
